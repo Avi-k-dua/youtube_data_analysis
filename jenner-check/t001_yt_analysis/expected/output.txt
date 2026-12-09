@@ -1,0 +1,1212 @@
+                                         Data Structure for Youtube Videos Data                                        1
+                                                                                 10:47 Wednesday, December 9, 2026
+
+                          Data Set Name        A3.YOUTUBE             Observations          40
+                          Member Type          DATA                   Variables             13
+                          Engine               PARQUET                Indexes               0
+                          Created              12/09/2026 10:47:58    Deleted Observations  0
+                          Last Modified        12/09/2026 10:47:58    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                               Variables in Creation Order
+
+                            #    Variable                            Type    Len    Format
+
+                            1    Video_publish_time                  Num       8    DDMMYY10.
+                            2    Clicks_per_end_screen_element_sh    Num       8
+                            3    Comments_added                      Num       8
+                            4    Shares                              Num       8
+                            5    Dislikes                            Num       8
+                            6    Likes                               Num       8
+                            7    Average_percentage_viewed____       Num       8
+                            8    Average_view_duration               Num       8
+                            9    Views                               Num       8
+                           10    Watch_time__hours_                  Num       8
+                           11    Subscribers                         Num       8
+                           12    Impressions                         Num       8
+                           13    Impressions_click_through_rate__    Num       8
+
+                                           YouTube Data First 10 Observations    10:47 Wednesday, December 9, 2026     2
+
+                           Clicks_
+                          per_end_
+                Video_     screen_                                                  Average_     Average_
+              publish_    element_    Comments_                                   percentage_      view_
+   S.No.          time       sh         added      Shares    Dislikes    Likes     viewed____    duration     Views
+
+      1     25/04/2020       2.68       14392       1476       3502      30097       21.34        0.11083    2556273
+      2     26/04/2020      11.27        9640       1544       4731      28341       29.33        0.06278    3425226
+      3     06/04/2020       7.12        8524        196        505       5353       28.03        0.05167     375546
+      4     22/04/2020       4.75        8357        321        884       9474       32.10        0.06250     603314
+      5     15/04/2020       8.14        8190        781       2185      14919       33.99        0.07111    1758474
+      6     03/04/2020       8.94        8095       1034       3233      31784       41.64        0.04722    2618929
+      7     23/04/2020      11.94        7260       2053       5731      43733       33.59        0.07806    4663177
+      8     09/04/2020      13.08        7222       1161       3577      23979       31.25        0.07583    2806856
+      9     27/03/2020       8.87        5857       1305       3435      20409       25.50        0.04389    2898397
+     10     30/03/2020       7.07        5064        611       1630      15064       31.12        0.06500    1179001
+
+
+                                                         Impressions_
+                                                            click_
+            Watch_time_                                    through_
+   S.No.      _hours_      Subscribers    Impressions       rate__
+
+      1     283662.3563        7938         13405459         10.92
+      2     215723.1428        9410         17022958         14.36
+      3      19504.5802         885          2523477          8.48
+      4      37711.3240        1705          3862723          9.12
+      5     125359.3992        3307          8278024         14.42
+      6     124216.5309       10333         13918672         12.86
+      7     364179.2895       11691         29094097         11.19
+      8     212984.1362        6334         15758684         12.42
+      9     127720.0356        6088         11742075         16.99
+     10      76846.7102        4407          6792147         11.68
+
+                                                         N = 10
+
+                                      Descriptive Statistics for Numeric Variables                                     3
+                                                                                 10:47 Wednesday, December 9, 2026
+
+   Variable                           N  N Miss          Minimum             Mean           Median           Maximum
+   -----------------------------------------------------------------------------------------------------------------
+   Clicks_per_end_screen_element_sh  40       0        2.6800000        7.7087500        7.1950000        13.0800000
+   Comments_added                    40       0     2052.0000000     4421.9250000     3225.0000000     14392.0000000
+   Shares                            40       0       71.0000000      619.7250000      499.0000000      2053.0000000
+   Dislikes                          40       0      293.0000000     2111.1250000     1526.0000000      8095.0000000
+   Likes                             40       0     2862.0000000    13187.8750000     9688.5000000     43733.0000000
+   Average_percentage_viewed____     40       0       21.3400000       31.2402500       31.0150000        42.1200000
+   Average_view_duration             40       0        0.0288889        0.0700833        0.0681944         0.1144444
+   Views                             40       0   214838.0000000  1411985.1750000  1137149.0000000   4663177.0000000
+   Watch_time__hours_                40       0    11936.5143000   101953.6864150    79446.9565000    364179.2895000
+   Subscribers                       40       0      187.0000000     3392.1750000     1625.0000000     11691.0000000
+   Impressions                       40       0  1172570.0000000  7642111.5500000  5888398.0000000  29094097.0000000
+   Impressions_click_through_rate__  40       0        7.6000000       11.9882500       11.9650000        16.9900000
+   -----------------------------------------------------------------------------------------------------------------
+
+                     Variable                                  Std Dev      Skewness      Kurtosis
+                     -----------------------------------------------------------------------------
+                     Clicks_per_end_screen_element_sh        2.6235005     0.1701164    -0.6186356
+                     Comments_added                       2675.5523982     1.7903076     3.7296576
+                     Shares                                473.2664988     1.1415080     0.9484611
+                     Dislikes                             1971.9553252     1.5957133     1.9469409
+                     Likes                                9447.7700644     1.3767295     1.7015196
+                     Average_percentage_viewed____           4.4378769     0.2711362     0.8600524
+                     Average_view_duration                   0.0163534     0.5072744     1.6016823
+                     Views                             1084887.0214111     1.1549618     0.8254122
+                     Watch_time__hours_                  86466.3426723     1.4490605     1.8090714
+                     Subscribers                          3336.5787397     1.0773121    -0.1513249
+                     Impressions                       6129636.4249734     1.4850932     2.5237912
+                     Impressions_click_through_rate__        2.0327446    -0.0372920     0.2389302
+                     -----------------------------------------------------------------------------
+
+                                               Minimum and Maximum Dates         10:47 Wednesday, December 9, 2026     4
+
+                       Minimum     Maximum
+Date variable             date        date
+------------------------------------------
+Video_publish_time  17/09/2019  22/05/2020
+                                       Binned Youtube Data First 10 Observations                                       5
+                                                                                 10:47 Wednesday, December 9, 2026
+
+                       Clicks/End
+             Video_      Screen                                                   Average      Average             Watch
+           publish_      Element     Comments                                   Percentage      View                Time
+S.No.          time       Shown        Added     Shares    Dislikes    Likes      Viewed      Duration    Views    Hours
+
+   1     25/04/2020        Low         High       High       High       High        Low         High       High     High
+   2     26/04/2020       High         High       High       High       High        Low          Med       High     High
+   3     06/04/2020        Med         High        Low        Low        Low        Low          Low        Low      Low
+   4     22/04/2020        Low         High        Med        Med        Med        Med          Low        Low      Low
+   5     15/04/2020        Med         High       High       High        Med       High          Med       High     High
+   6     03/04/2020        Med         High       High       High       High       High          Low       High     High
+   7     23/04/2020       High         High       High       High       High       High         High       High     High
+   8     09/04/2020       High         High       High       High       High        Med         High       High     High
+   9     27/03/2020        Med         High       High       High       High        Low          Low       High     High
+  10     30/03/2020        Med         High        Med        Med       High        Med          Med        Med      Med
+
+
+
+                                       Impressions
+S.No.    Subscribers    Impressions        CTR
+
+   1         High           High            Low
+   2         High           High           High
+   3          Low            Low            Low
+   4          Med            Med            Low
+   5          Med           High           High
+   6         High           High           High
+   7         High           High            Med
+   8         High           High            Med
+   9         High           High           High
+  10         High            Med            Med
+
+                                                         N = 10
+
+                                             Frequency of Binned Variables       10:47 Wednesday, December 9, 2026     6
+
+                                               Average Percentage Viewed
+
+                                                                             Cumulative    Cumulative
+                   Average_percentage_viewed____    Frequency     Percent     Frequency      Percent
+                   ----------------------------------------------------------------------------------
+                   Low                                    13       32.50            13        32.50
+                   Med                                    14       35.00            27        67.50
+                   High                                   13       32.50            40       100.00
+
+                                                 Average View Duration
+
+                                                                         Cumulative    Cumulative
+                       Average_view_duration    Frequency     Percent     Frequency      Percent
+                       --------------------------------------------------------------------------
+                       Low                            13       32.50            13        32.50
+                       Med                            14       35.00            27        67.50
+                       High                           13       32.50            40       100.00
+
+                                            Clicks/End Screen Element Shown
+
+                                                                              Cumulative    Cumulative
+                 Clicks_per_end_screen_element_sh    Frequency     Percent     Frequency      Percent
+                 -------------------------------------------------------------------------------------
+                 Low                                       13       32.50            13        32.50
+                 Med                                       14       35.00            27        67.50
+                 High                                      13       32.50            40       100.00
+
+                                                    Comments Added
+
+                                                                     Cumulative    Cumulative
+                          Comments_added    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          Low                     13       32.50            13        32.50
+                          Med                     14       35.00            27        67.50
+                          High                    13       32.50            40       100.00
+
+                                                                  Cumulative    Cumulative
+                             Dislikes    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                             Low               13       32.50            13        32.50
+                             Med               14       35.00            27        67.50
+                             High              13       32.50            40       100.00
+
+                                                                    Cumulative    Cumulative
+                            Impressions    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Low                  13       32.50            13        32.50
+                            Med                  14       35.00            27        67.50
+                            High                 13       32.50            40       100.00
+
+                                                    Impressions CTR
+
+                                                                              Cumulative    Cumulative
+                 Impressions_click_through_rate__    Frequency     Percent     Frequency      Percent
+                 -------------------------------------------------------------------------------------
+                 Low                                       13       32.50            13        32.50
+                 Med                                       14       35.00            27        67.50
+                 High                                      13       32.50            40       100.00
+
+                                                                 Cumulative    Cumulative
+                               Likes    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               Low            13       32.50            13        32.50
+                               Med            14       35.00            27        67.50
+                               High           13       32.50            40       100.00
+
+                                                                 Cumulative    Cumulative
+                              Shares    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Low             13       32.50            13        32.50
+                              Med             14       35.00            27        67.50
+                              High            13       32.50            40       100.00
+
+                                                                    Cumulative    Cumulative
+                            Subscribers    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Low                  13       32.50            13        32.50
+                            Med                  14       35.00            27        67.50
+                            High                 13       32.50            40       100.00
+
+                                                                 Cumulative    Cumulative
+                               Views    Frequency     Percent     Frequency      Percent
+                               ----------------------------------------------------------
+                               Low            13       32.50            13        32.50
+                               Med            14       35.00            27        67.50
+                               High           13       32.50            40       100.00
+
+                                                   Watch Time Hours
+
+                                                                       Cumulative    Cumulative
+                        Watch_time__hours_    Frequency     Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        Low                         13       32.50            13        32.50
+                        Med                         14       35.00            27        67.50
+                        High                        13       32.50            40       100.00
+                                        Views realtionship with Other Variables                                        7
+                                                                                 10:47 Wednesday, December 9, 2026
+
+                                        Table of Views by Average_view_duration
+
+                                 Views
+                                           Average_view_duration(Average View Duration)
+
+                                 Frequency|
+                                 Expected |
+                                 Deviation|Low     |Med     |High    |  Total
+                                 ---------+--------+--------+--------+
+                                 Low      |      7 |      5 |      1 |     13
+                                          |  4.225 |   4.55 |  4.225 |
+                                          |  2.775 |   0.45 | -3.225 |
+                                 ---------+--------+--------+--------+
+                                 Med      |      3 |      7 |      4 |     14
+                                          |   4.55 |    4.9 |   4.55 |
+                                          |  -1.55 |    2.1 |  -0.55 |
+                                 ---------+--------+--------+--------+
+                                 High     |      3 |      2 |      8 |     13
+                                          |  4.225 |   4.55 |  4.225 |
+                                          | -1.225 |  -2.55 |  3.775 |
+                                 ---------+--------+--------+--------+
+                                 Total          13       14       13       40
+
+                                 Statistics for Table of Views by Average_view_duration
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4     10.9806    0.0268
+                                 Likelihood Ratio Chi-Square    4     11.4656    0.0218
+                                 Mantel-Haenszel Chi-Square     1      6.9808    0.0082
+                                 Phi Coefficient                       0.5239
+                                 Contingency Coefficient               0.4641
+                                 Cramer's V                            0.3705
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                 Statistics for Table of Views by Average_view_duration
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.5462    0.1716
+                                 Kendall's Tau-b                       0.3884    0.1335
+                                 Stuart's Tau-c                        0.3881    0.1337
+                                 Somers' D C|R                         0.3884    0.1335
+                                 Somers' D R|C                         0.3884    0.1335
+                                 Pearson Correlation                   0.4231    0.1425
+                                 Spearman Correlation                  0.4231    0.1450
+                                 Lambda Asymmetric C|R                 0.3077    0.1501
+                                 Lambda Asymmetric R|C                 0.3077    0.1501
+                                 Lambda Symmetric                      0.3077    0.1416
+                                 Uncertainty Coefficient C|R           0.1305    0.0702
+                                 Uncertainty Coefficient R|C           0.1305    0.0702
+                                 Uncertainty Coefficient Symmetric     0.1305    0.0702
+
+                                                    Sample Size = 40
+
+
+                                            Table of Views by Comments_added
+
+                                      Views     Comments_added(Comments Added)
+
+                                      Frequency|
+                                      Expected |
+                                      Deviation|Low     |Med     |High    |  Total
+                                      ---------+--------+--------+--------+
+                                      Low      |      5 |      4 |      4 |     13
+                                               |  4.225 |   4.55 |  4.225 |
+                                               |  0.775 |  -0.55 | -0.225 |
+                                      ---------+--------+--------+--------+
+                                      Med      |      6 |      6 |      2 |     14
+                                               |   4.55 |    4.9 |   4.55 |
+                                               |   1.45 |    1.1 |  -2.55 |
+                                      ---------+--------+--------+--------+
+                                      High     |      2 |      4 |      7 |     13
+                                               |  4.225 |   4.55 |  4.225 |
+                                               | -2.225 |  -0.55 |  2.775 |
+                                      ---------+--------+--------+--------+
+                                      Total          13       14       13       40
+
+                                    Statistics for Table of Views by Comments_added
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4      5.4196    0.2469
+                                 Likelihood Ratio Chi-Square    4      5.7240    0.2207
+                                 Mantel-Haenszel Chi-Square     1      2.0769    0.1495
+                                 Phi Coefficient                       0.3681
+                                 Contingency Coefficient               0.3454
+                                 Cramer's V                            0.2603
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                    Statistics for Table of Views by Comments_added
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.3025    0.2033
+                                 Kendall's Tau-b                       0.2083    0.1435
+                                 Stuart's Tau-c                        0.2081    0.1435
+                                 Somers' D C|R                         0.2083    0.1435
+                                 Somers' D R|C                         0.2083    0.1435
+                                 Pearson Correlation                   0.2308    0.1558
+                                 Spearman Correlation                  0.2308    0.1592
+                                 Lambda Asymmetric C|R                 0.1538    0.2001
+                                 Lambda Asymmetric R|C                 0.1923    0.1037
+                                 Lambda Symmetric                      0.1731    0.1302
+                                 Uncertainty Coefficient C|R           0.0652    0.0511
+                                 Uncertainty Coefficient R|C           0.0652    0.0511
+                                 Uncertainty Coefficient Symmetric     0.0652    0.0511
+
+                                                    Sample Size = 40
+
+
+                                               Table of Views by Dislikes
+
+                                      Views     Dislikes
+
+                                      Frequency|
+                                      Expected |
+                                      Deviation|Low     |Med     |High    |  Total
+                                      ---------+--------+--------+--------+
+                                      Low      |     11 |      2 |      0 |     13
+                                               |  4.225 |   4.55 |  4.225 |
+                                               |  6.775 |  -2.55 | -4.225 |
+                                      ---------+--------+--------+--------+
+                                      Med      |      2 |     11 |      1 |     14
+                                               |   4.55 |    4.9 |   4.55 |
+                                               |  -2.55 |    6.1 |  -3.55 |
+                                      ---------+--------+--------+--------+
+                                      High     |      0 |      1 |     12 |     13
+                                               |  4.225 |   4.55 |  4.225 |
+                                               | -4.225 |  -3.55 |  7.775 |
+                                      ---------+--------+--------+--------+
+                                      Total          13       14       13       40
+
+                                       Statistics for Table of Views by Dislikes
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4     49.6136    <.0001
+                                 Likelihood Ratio Chi-Square    4     51.2587    <.0001
+                                 Mantel-Haenszel Chi-Square     1     30.5192    <.0001
+                                 Phi Coefficient                       1.1137
+                                 Contingency Coefficient               0.7441
+                                 Cramer's V                            0.7875
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                       Statistics for Table of Views by Dislikes
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.9784    0.0180
+                                 Kendall's Tau-b                       0.8518    0.0569
+                                 Stuart's Tau-c                        0.8512    0.0583
+                                 Somers' D C|R                         0.8518    0.0569
+                                 Somers' D R|C                         0.8518    0.0569
+                                 Pearson Correlation                   0.8846    0.0468
+                                 Spearman Correlation                  0.8846    0.0480
+                                 Lambda Asymmetric C|R                 0.7692    0.0942
+                                 Lambda Asymmetric R|C                 0.7692    0.0942
+                                 Lambda Symmetric                      0.7692    0.0936
+                                 Uncertainty Coefficient C|R           0.5836    0.1042
+                                 Uncertainty Coefficient R|C           0.5836    0.1042
+                                 Uncertainty Coefficient Symmetric     0.5836    0.1042
+
+                                                    Sample Size = 40
+
+
+                                             Table of Views by Impressions
+
+                                      Views     Impressions
+
+                                      Frequency|
+                                      Expected |
+                                      Deviation|Low     |Med     |High    |  Total
+                                      ---------+--------+--------+--------+
+                                      Low      |     12 |      1 |      0 |     13
+                                               |  4.225 |   4.55 |  4.225 |
+                                               |  7.775 |  -3.55 | -4.225 |
+                                      ---------+--------+--------+--------+
+                                      Med      |      1 |     12 |      1 |     14
+                                               |   4.55 |    4.9 |   4.55 |
+                                               |  -3.55 |    7.1 |  -3.55 |
+                                      ---------+--------+--------+--------+
+                                      High     |      0 |      1 |     12 |     13
+                                               |  4.225 |   4.55 |  4.225 |
+                                               | -4.225 |  -3.55 |  7.775 |
+                                      ---------+--------+--------+--------+
+                                      Total          13       14       13       40
+
+                                      Statistics for Table of Views by Impressions
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4     58.4326    <.0001
+                                 Likelihood Ratio Chi-Square    4     59.4817    <.0001
+                                 Mantel-Haenszel Chi-Square     1     33.2308    <.0001
+                                 Phi Coefficient                       1.2086
+                                 Contingency Coefficient               0.7705
+                                 Cramer's V                            0.8546
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                      Statistics for Table of Views by Impressions
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.9917    0.0082
+                                 Kendall's Tau-b                       0.9006    0.0473
+                                 Stuart's Tau-c                        0.9000    0.0486
+                                 Somers' D C|R                         0.9006    0.0473
+                                 Somers' D R|C                         0.9006    0.0473
+                                 Pearson Correlation                   0.9231    0.0383
+                                 Spearman Correlation                  0.9231    0.0383
+                                 Lambda Asymmetric C|R                 0.8462    0.0769
+                                 Lambda Asymmetric R|C                 0.8462    0.0769
+                                 Lambda Symmetric                      0.8462    0.0767
+                                 Uncertainty Coefficient C|R           0.6772    0.1082
+                                 Uncertainty Coefficient R|C           0.6772    0.1082
+                                 Uncertainty Coefficient Symmetric     0.6772    0.1082
+
+                                                    Sample Size = 40
+
+
+                                                Table of Views by Likes
+
+                                      Views     Likes
+
+                                      Frequency|
+                                      Expected |
+                                      Deviation|Low     |Med     |High    |  Total
+                                      ---------+--------+--------+--------+
+                                      Low      |      9 |      4 |      0 |     13
+                                               |  4.225 |   4.55 |  4.225 |
+                                               |  4.775 |  -0.55 | -4.225 |
+                                      ---------+--------+--------+--------+
+                                      Med      |      4 |      8 |      2 |     14
+                                               |   4.55 |    4.9 |   4.55 |
+                                               |  -0.55 |    3.1 |  -2.55 |
+                                      ---------+--------+--------+--------+
+                                      High     |      0 |      2 |     11 |     13
+                                               |  4.225 |   4.55 |  4.225 |
+                                               | -4.225 |  -2.55 |  6.775 |
+                                      ---------+--------+--------+--------+
+                                      Total          13       14       13       40
+
+                                         Statistics for Table of Views by Likes
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4     29.6631    <.0001
+                                 Likelihood Ratio Chi-Square    4     33.8691    <.0001
+                                 Mantel-Haenszel Chi-Square     1     23.0769    <.0001
+                                 Phi Coefficient                       0.8611
+                                 Contingency Coefficient               0.6525
+                                 Cramer's V                            0.6089
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                         Statistics for Table of Views by Likes
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.9045    0.0527
+                                 Kendall's Tau-b                       0.7111    0.0736
+                                 Stuart's Tau-c                        0.7106    0.0751
+                                 Somers' D C|R                         0.7111    0.0737
+                                 Somers' D R|C                         0.7111    0.0737
+                                 Pearson Correlation                   0.7692    0.0648
+                                 Spearman Correlation                  0.7692    0.0682
+                                 Lambda Asymmetric C|R                 0.5385    0.1332
+                                 Lambda Asymmetric R|C                 0.5385    0.1332
+                                 Lambda Symmetric                      0.5385    0.1296
+                                 Uncertainty Coefficient C|R           0.3856    0.0807
+                                 Uncertainty Coefficient R|C           0.3856    0.0807
+                                 Uncertainty Coefficient Symmetric     0.3856    0.0807
+
+                                                    Sample Size = 40
+
+
+                                                Table of Views by Shares
+
+                                      Views     Shares
+
+                                      Frequency|
+                                      Expected |
+                                      Deviation|Low     |Med     |High    |  Total
+                                      ---------+--------+--------+--------+
+                                      Low      |     11 |      2 |      0 |     13
+                                               |  4.225 |   4.55 |  4.225 |
+                                               |  6.775 |  -2.55 | -4.225 |
+                                      ---------+--------+--------+--------+
+                                      Med      |      2 |     11 |      1 |     14
+                                               |   4.55 |    4.9 |   4.55 |
+                                               |  -2.55 |    6.1 |  -3.55 |
+                                      ---------+--------+--------+--------+
+                                      High     |      0 |      1 |     12 |     13
+                                               |  4.225 |   4.55 |  4.225 |
+                                               | -4.225 |  -3.55 |  7.775 |
+                                      ---------+--------+--------+--------+
+                                      Total          13       14       13       40
+
+                                        Statistics for Table of Views by Shares
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4     49.6136    <.0001
+                                 Likelihood Ratio Chi-Square    4     51.2587    <.0001
+                                 Mantel-Haenszel Chi-Square     1     30.5192    <.0001
+                                 Phi Coefficient                       1.1137
+                                 Contingency Coefficient               0.7441
+                                 Cramer's V                            0.7875
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                        Statistics for Table of Views by Shares
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.9784    0.0180
+                                 Kendall's Tau-b                       0.8518    0.0569
+                                 Stuart's Tau-c                        0.8512    0.0583
+                                 Somers' D C|R                         0.8518    0.0569
+                                 Somers' D R|C                         0.8518    0.0569
+                                 Pearson Correlation                   0.8846    0.0468
+                                 Spearman Correlation                  0.8846    0.0480
+                                 Lambda Asymmetric C|R                 0.7692    0.0942
+                                 Lambda Asymmetric R|C                 0.7692    0.0942
+                                 Lambda Symmetric                      0.7692    0.0936
+                                 Uncertainty Coefficient C|R           0.5836    0.1042
+                                 Uncertainty Coefficient R|C           0.5836    0.1042
+                                 Uncertainty Coefficient Symmetric     0.5836    0.1042
+
+                                                    Sample Size = 40
+
+
+                                             Table of Views by Subscribers
+
+                                      Views     Subscribers
+
+                                      Frequency|
+                                      Expected |
+                                      Deviation|Low     |Med     |High    |  Total
+                                      ---------+--------+--------+--------+
+                                      Low      |     10 |      3 |      0 |     13
+                                               |  4.225 |   4.55 |  4.225 |
+                                               |  5.775 |  -1.55 | -4.225 |
+                                      ---------+--------+--------+--------+
+                                      Med      |      3 |      9 |      2 |     14
+                                               |   4.55 |    4.9 |   4.55 |
+                                               |  -1.55 |    4.1 |  -2.55 |
+                                      ---------+--------+--------+--------+
+                                      High     |      0 |      2 |     11 |     13
+                                               |  4.225 |   4.55 |  4.225 |
+                                               | -4.225 |  -2.55 |  6.775 |
+                                      ---------+--------+--------+--------+
+                                      Total          13       14       13       40
+
+                                      Statistics for Table of Views by Subscribers
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4     34.5526    <.0001
+                                 Likelihood Ratio Chi-Square    4     37.6524    <.0001
+                                 Mantel-Haenszel Chi-Square     1     25.4423    <.0001
+                                 Phi Coefficient                       0.9294
+                                 Contingency Coefficient               0.6808
+                                 Cramer's V                            0.6572
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                      Statistics for Table of Views by Subscribers
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.9395    0.0368
+                                 Kendall's Tau-b                       0.7580    0.0678
+                                 Stuart's Tau-c                        0.7575    0.0693
+                                 Somers' D C|R                         0.7580    0.0679
+                                 Somers' D R|C                         0.7580    0.0679
+                                 Pearson Correlation                   0.8077    0.0597
+                                 Spearman Correlation                  0.8077    0.0606
+                                 Lambda Asymmetric C|R                 0.6154    0.1216
+                                 Lambda Asymmetric R|C                 0.6154    0.1216
+                                 Lambda Symmetric                      0.6154    0.1194
+                                 Uncertainty Coefficient C|R           0.4287    0.0895
+                                 Uncertainty Coefficient R|C           0.4287    0.0895
+                                 Uncertainty Coefficient Symmetric     0.4287    0.0895
+
+                                                    Sample Size = 40
+
+
+                                          Table of Views by Watch_time__hours_
+
+                                     Views
+                                               Watch_time__hours_(Watch Time Hours)
+
+                                     Frequency|
+                                     Expected |
+                                     Deviation|Low     |Med     |High    |  Total
+                                     ---------+--------+--------+--------+
+                                     Low      |     12 |      1 |      0 |     13
+                                              |  4.225 |   4.55 |  4.225 |
+                                              |  7.775 |  -3.55 | -4.225 |
+                                     ---------+--------+--------+--------+
+                                     Med      |      1 |     12 |      1 |     14
+                                              |   4.55 |    4.9 |   4.55 |
+                                              |  -3.55 |    7.1 |  -3.55 |
+                                     ---------+--------+--------+--------+
+                                     High     |      0 |      1 |     12 |     13
+                                              |  4.225 |   4.55 |  4.225 |
+                                              | -4.225 |  -3.55 |  7.775 |
+                                     ---------+--------+--------+--------+
+                                     Total          13       14       13       40
+
+                                  Statistics for Table of Views by Watch_time__hours_
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4     58.4326    <.0001
+                                 Likelihood Ratio Chi-Square    4     59.4817    <.0001
+                                 Mantel-Haenszel Chi-Square     1     33.2308    <.0001
+                                 Phi Coefficient                       1.2086
+                                 Contingency Coefficient               0.7705
+                                 Cramer's V                            0.8546
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                  Statistics for Table of Views by Watch_time__hours_
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.9917    0.0082
+                                 Kendall's Tau-b                       0.9006    0.0473
+                                 Stuart's Tau-c                        0.9000    0.0486
+                                 Somers' D C|R                         0.9006    0.0473
+                                 Somers' D R|C                         0.9006    0.0473
+                                 Pearson Correlation                   0.9231    0.0383
+                                 Spearman Correlation                  0.9231    0.0383
+                                 Lambda Asymmetric C|R                 0.8462    0.0769
+                                 Lambda Asymmetric R|C                 0.8462    0.0769
+                                 Lambda Symmetric                      0.8462    0.0767
+                                 Uncertainty Coefficient C|R           0.6772    0.1082
+                                 Uncertainty Coefficient R|C           0.6772    0.1082
+                                 Uncertainty Coefficient Symmetric     0.6772    0.1082
+
+                                                    Sample Size = 40
+
+                              Average Percentage Viewed realtionship with Other Variables                              8
+                                                                                 10:47 Wednesday, December 9, 2026
+
+                      Table of Average_percentage_viewed____ by Clicks_per_end_screen_element_sh
+
+                      Average_percentage_viewed____(Average Percentage Viewed)
+                                Clicks_per_end_screen_element_sh(Clicks/End Screen Element Shown)
+
+                      Frequency|
+                      Expected |
+                      Deviation|Low     |Med     |High    |  Total
+                      ---------+--------+--------+--------+
+                      Low      |      6 |      5 |      2 |     13
+                               |  4.225 |   4.55 |  4.225 |
+                               |  1.775 |   0.45 | -2.225 |
+                      ---------+--------+--------+--------+
+                      Med      |      5 |      6 |      3 |     14
+                               |   4.55 |    4.9 |   4.55 |
+                               |   0.45 |    1.1 |  -1.55 |
+                      ---------+--------+--------+--------+
+                      High     |      2 |      3 |      8 |     13
+                               |  4.225 |   4.55 |  4.225 |
+                               | -2.225 |  -1.55 |  3.775 |
+                      ---------+--------+--------+--------+
+                      Total          13       14       13       40
+
+               Statistics for Table of Average_percentage_viewed____ by Clicks_per_end_screen_element_sh
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4      7.8541    0.0971
+                                 Likelihood Ratio Chi-Square    4      7.7590    0.1008
+                                 Mantel-Haenszel Chi-Square     1      5.7692    0.0163
+                                 Phi Coefficient                       0.4431
+                                 Contingency Coefficient               0.4051
+                                 Cramer's V                            0.3133
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+               Statistics for Table of Average_percentage_viewed____ by Clicks_per_end_screen_element_sh
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.4946    0.1734
+                                 Kendall's Tau-b                       0.3452    0.1309
+                                 Stuart's Tau-c                        0.3450    0.1311
+                                 Somers' D C|R                         0.3452    0.1309
+                                 Somers' D R|C                         0.3452    0.1309
+                                 Pearson Correlation                   0.3846    0.1416
+                                 Spearman Correlation                  0.3846    0.1434
+                                 Lambda Asymmetric C|R                 0.2308    0.1582
+                                 Lambda Asymmetric R|C                 0.2308    0.1582
+                                 Lambda Symmetric                      0.2308    0.1467
+                                 Uncertainty Coefficient C|R           0.0883    0.0612
+                                 Uncertainty Coefficient R|C           0.0883    0.0612
+                                 Uncertainty Coefficient Symmetric     0.0883    0.0612
+
+                                                    Sample Size = 40
+
+
+                       Table of Average_percentage_viewed____ by Impressions_click_through_rate__
+
+                              Average_percentage_viewed____(Average Percentage Viewed)
+                                        Impressions_click_through_rate__(Impressions CTR)
+
+                              Frequency|
+                              Expected |
+                              Deviation|Low     |Med     |High    |  Total
+                              ---------+--------+--------+--------+
+                              Low      |      5 |      4 |      4 |     13
+                                       |  4.225 |   4.55 |  4.225 |
+                                       |  0.775 |  -0.55 | -0.225 |
+                              ---------+--------+--------+--------+
+                              Med      |      4 |      6 |      4 |     14
+                                       |   4.55 |    4.9 |   4.55 |
+                                       |  -0.55 |    1.1 |  -0.55 |
+                              ---------+--------+--------+--------+
+                              High     |      4 |      4 |      5 |     13
+                                       |  4.225 |   4.55 |  4.225 |
+                                       | -0.225 |  -0.55 |  0.775 |
+                              ---------+--------+--------+--------+
+                              Total          13       14       13       40
+
+               Statistics for Table of Average_percentage_viewed____ by Impressions_click_through_rate__
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4      0.8212    0.9356
+                                 Likelihood Ratio Chi-Square    4      0.8004    0.9384
+                                 Mantel-Haenszel Chi-Square     1      0.2308    0.6310
+                                 Phi Coefficient                       0.1433
+                                 Contingency Coefficient               0.1418
+                                 Cramer's V                            0.1013
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+               Statistics for Table of Average_percentage_viewed____ by Impressions_click_through_rate__
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.1036    0.2182
+                                 Kendall's Tau-b                       0.0694    0.1466
+                                 Stuart's Tau-c                        0.0694    0.1465
+                                 Somers' D C|R                         0.0694    0.1466
+                                 Somers' D R|C                         0.0694    0.1466
+                                 Pearson Correlation                   0.0769    0.1624
+                                 Spearman Correlation                  0.0769    0.1624
+                                 Lambda Asymmetric C|R                 0.0769    0.1568
+                                 Lambda Asymmetric R|C                 0.0769    0.1568
+                                 Lambda Symmetric                      0.0769    0.1398
+                                 Uncertainty Coefficient C|R           0.0091    0.0206
+                                 Uncertainty Coefficient R|C           0.0091    0.0206
+                                 Uncertainty Coefficient Symmetric     0.0091    0.0206
+
+                                                    Sample Size = 40
+
+                         Clicks per End Screen Element Shown realtionship with Other Variables                         9
+                                                                                 10:47 Wednesday, December 9, 2026
+
+                     Table of Clicks_per_end_screen_element_sh by Impressions_click_through_rate__
+
+                           Clicks_per_end_screen_element_sh(Clicks/End Screen Element Shown)
+                                     Impressions_click_through_rate__(Impressions CTR)
+
+                           Frequency|
+                           Expected |
+                           Deviation|Low     |Med     |High    |  Total
+                           ---------+--------+--------+--------+
+                           Low      |      6 |      4 |      3 |     13
+                                    |  4.225 |   4.55 |  4.225 |
+                                    |  1.775 |  -0.55 | -1.225 |
+                           ---------+--------+--------+--------+
+                           Med      |      3 |      6 |      5 |     14
+                                    |   4.55 |    4.9 |   4.55 |
+                                    |  -1.55 |    1.1 |   0.45 |
+                           ---------+--------+--------+--------+
+                           High     |      4 |      4 |      5 |     13
+                                    |  4.225 |   4.55 |  4.225 |
+                                    | -0.225 |  -0.55 |  0.775 |
+                           ---------+--------+--------+--------+
+                           Total          13       14       13       40
+
+              Statistics for Table of Clicks_per_end_screen_element_sh by Impressions_click_through_rate__
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     4      2.2075    0.6977
+                                 Likelihood Ratio Chi-Square    4      2.2138    0.6965
+                                 Mantel-Haenszel Chi-Square     1      0.9231    0.3367
+                                 Phi Coefficient                       0.2349
+                                 Contingency Coefficient               0.2287
+                                 Cramer's V                            0.1661
+
+            WARNING: 100% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+              Statistics for Table of Clicks_per_end_screen_element_sh by Impressions_click_through_rate__
+
+                                 Statistic                              Value       ASE
+                                 ------------------------------------------------------
+                                 Gamma                                 0.2056    0.2123
+                                 Kendall's Tau-b                       0.1388    0.1451
+                                 Stuart's Tau-c                        0.1388    0.1451
+                                 Somers' D C|R                         0.1388    0.1451
+                                 Somers' D R|C                         0.1388    0.1451
+                                 Pearson Correlation                   0.1538    0.1599
+                                 Spearman Correlation                  0.1538    0.1608
+                                 Lambda Asymmetric C|R                 0.1154    0.1577
+                                 Lambda Asymmetric R|C                 0.1154    0.1577
+                                 Lambda Symmetric                      0.1154    0.1422
+                                 Uncertainty Coefficient C|R           0.0252    0.0334
+                                 Uncertainty Coefficient R|C           0.0252    0.0334
+                                 Uncertainty Coefficient Symmetric     0.0252    0.0334
+
+                                                    Sample Size = 40
+
+                                            Numerical Variable Correlations      10:47 Wednesday, December 9, 2026    10
+
+   8  With Variables:  Comments_added Shares   Dislikes Likes    Average_view_duration Watch_time__hours_ Subscribers
+                       Impressions
+   1       Variables:  Views
+
+
+                                                   Simple Statistics
+
+      Variable                      N           Mean        Std Dev         Median        Minimum         Maximum
+
+      Comments_added               40     4421.92500     2675.55240     3225.00000     2052.00000     14392.00000
+      Shares                       40      619.72500      473.26650      499.00000       71.00000      2053.00000
+      Dislikes                     40     2111.12500     1971.95533     1526.00000      293.00000      8095.00000
+      Likes                        40    13187.87500     9447.77006     9688.50000     2862.00000     43733.00000
+      Average_view_duration        40        0.07008        0.01635        0.06819        0.02889         0.11444
+      Watch_time__hours_           40   101953.68642    86466.34267    79446.95650    11936.51430    364179.28950
+      Subscribers                  40     3392.17500     3336.57874     1625.00000      187.00000     11691.00000
+      Impressions                  40  7642111.55000  6129636.42497  5888398.00000  1172570.00000  29094097.00000
+      Views                        40  1411985.17500  1084887.02141  1137149.00000   214838.00000   4663177.00000
+
+
+                                        Pearson Correlation Coefficients, N = 40
+                                              Prob > |r| under H0: Rho=0
+
+                                                                        Views
+
+                                          Comments_added              0.38627
+                                                                       0.0138
+
+                                          Shares                      0.97417
+                                                                       <.0001
+
+                                          Dislikes                    0.86424
+                                                                       <.0001
+
+                                          Likes                       0.88872
+                                                                       <.0001
+
+                                          Average_view_duration       0.16205
+                                                                       0.3178
+
+                                          Watch_time__hours_          0.94732
+                                                                       <.0001
+
+                                          Subscribers                 0.90515
+                                                                       <.0001
+
+                                          Impressions                 0.98268
+                                                                       <.0001
+
+
+                                       Spearman Correlation Coefficients, N = 40
+                                              Prob > |r| under H0: Rho=0
+
+                                                                        Views
+
+                                          Comments_added              0.23171
+                                                                       0.1503
+
+                                          Shares                      0.98199
+                                                                       <.0001
+
+                                          Dislikes                    0.97205
+                                                                       <.0001
+
+                                          Likes                       0.90694
+                                                                       <.0001
+
+                                          Average_view_duration       0.29756
+                                                                       0.0622
+
+                                          Watch_time__hours_          0.97486
+                                                                       <.0001
+
+                                          Subscribers                 0.92627
+                                                                       <.0001
+
+                                          Impressions                 0.98143
+                                                                       <.0001
+
+
+                                     Kendall Tau b Correlation Coefficients, N = 40
+                                             Prob > |tau| under H0: Tau=0
+
+                                                                        Views
+
+                                          Comments_added              0.14872
+                                                                       0.1765
+
+                                          Shares                      0.90000
+                                                                       <.0001
+
+                                          Dislikes                    0.87436
+                                                                       <.0001
+
+                                          Likes                       0.74872
+                                                                       <.0001
+
+                                          Average_view_duration       0.22394
+                                                                       0.0425
+
+                                          Watch_time__hours_          0.88974
+                                                                       <.0001
+
+                                          Subscribers                 0.77436
+                                                                       <.0001
+
+                                          Impressions                 0.90256
+                                                                       <.0001
+                                            Numerical Variable Correlations      10:47 Wednesday, December 9, 2026    11
+
+     3  Variables:  Clicks_per_end_screen_element_sh Average_percentage_viewed____ Impressions_click_through_rate__
+
+
+                                                   Simple Statistics
+
+         Variable                                 N        Mean     Std Dev      Median     Minimum     Maximum
+
+         Clicks_per_end_screen_element_sh        40     7.70875     2.62350     7.19500     2.68000    13.08000
+         Average_percentage_viewed____           40    31.24025     4.43788    31.01500    21.34000    42.12000
+         Impressions_click_through_rate__        40    11.98825     2.03274    11.96500     7.60000    16.99000
+
+
+                                       Pearson Correlation Coefficients, N = 40
+                                              Prob > |r| under H0: Rho=0
+
+                                             Clicks_per_end_screen_element_sh  Average_percentage_viewed____
+
+           Clicks_per_end_screen_element_sh                           1.00000                        0.34080
+                                                                                                      0.0314
+
+           Average_percentage_viewed____                              0.34080                        1.00000
+                                                                       0.0314
+
+           Impressions_click_through_rate__                           0.29284                       -0.00033
+                                                                       0.0667                         0.9984
+
+
+                                                             Impressions_click_through_rate__
+
+                           Clicks_per_end_screen_element_sh                           0.29284
+                                                                                       0.0667
+
+                           Average_percentage_viewed____                             -0.00033
+                                                                                       0.9984
+
+                           Impressions_click_through_rate__                           1.00000
+
+
+                                       Spearman Correlation Coefficients, N = 40
+                                              Prob > |r| under H0: Rho=0
+
+                                             Clicks_per_end_screen_element_sh  Average_percentage_viewed____
+
+           Clicks_per_end_screen_element_sh                           1.00000                        0.33942
+                                                                                                      0.0321
+
+           Average_percentage_viewed____                              0.33942                        1.00000
+                                                                       0.0321
+
+           Impressions_click_through_rate__                           0.31463                        0.00281
+                                                                       0.0480                         0.9862
+
+
+                                                             Impressions_click_through_rate__
+
+                           Clicks_per_end_screen_element_sh                           0.31463
+                                                                                       0.0480
+
+                           Average_percentage_viewed____                              0.00281
+                                                                                       0.9862
+
+                           Impressions_click_through_rate__                           1.00000
+
+
+                                    Kendall Tau b Correlation Coefficients, N = 40
+                                             Prob > |tau| under H0: Tau=0
+
+                                             Clicks_per_end_screen_element_sh  Average_percentage_viewed____
+
+           Clicks_per_end_screen_element_sh                           1.00000                        0.24246
+                                                                                                      0.0277
+
+           Average_percentage_viewed____                              0.24246                        1.00000
+                                                                       0.0277
+
+           Impressions_click_through_rate__                           0.22051                       -0.00898
+                                                                       0.0451                         0.9350
+
+
+                                                             Impressions_click_through_rate__
+
+                           Clicks_per_end_screen_element_sh                           0.22051
+                                                                                       0.0451
+
+                           Average_percentage_viewed____                             -0.00898
+                                                                                       0.9350
+
+                           Impressions_click_through_rate__                           1.00000
+                                                                                 10:47 Wednesday, December 9, 2026    12
+
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: Views                                                
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                 Analysis of Variance                          
+
+                                                     Sum of        Mean
+                        Source                 DF      Squares       Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1  4.356176E13  4.356176E13    707.27    <.0001
+                        Error                  38  2.340458E12  61591003244                    
+                        Corrected Total        39  4.590221E13                                 
+
+                              Root MSE         248175.34778    R-Square            0.9490
+                              Dependent Mean  1411985.17500    Adj R-Sq            0.9477
+                              Coeff Var            17.57634
+
+                                                  Parameter Estimates                                    
+
+               Variable         DF    Estimate  Standard Error   t Value  Pr > |t|  Standardized Estimate
+               ---------  --------  ----------  --------------  --------  --------  ---------------------
+               Intercept         1       28057           65175      0.43    0.6693                      0
+               Shares            1  2233.13317        83.96931     26.59    <.0001                0.97417
+
+                                                                                 10:47 Wednesday, December 9, 2026    13
+
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: Views                                                
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                 Analysis of Variance                          
+
+                                                     Sum of        Mean
+                        Source                 DF      Squares       Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1  3.625446E13  3.625446E13    142.80    <.0001
+                        Error                  38  9.647756E12  2.538883E11                    
+                        Corrected Total        39  4.590221E13                                 
+
+                              Root MSE         503873.31921    R-Square            0.7898
+                              Dependent Mean  1411985.17500    Adj R-Sq            0.7843
+                              Coeff Var            35.68545
+
+                                                  Parameter Estimates                                   
+
+               Variable         DF   Estimate  Standard Error   t Value  Pr > |t|  Standardized Estimate
+               ---------  --------  ---------  --------------  --------  --------  ---------------------
+               Intercept         1      66144          137955      0.48    0.6344                      0
+               Likes             1  102.05143         8.54004     11.95    <.0001                0.88872
+
+                                                                                 10:47 Wednesday, December 9, 2026    14
+
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: Views                                                
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                 Analysis of Variance                          
+
+                                                     Sum of        Mean
+                        Source                 DF      Squares       Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1  4.119378E13  4.119378E13    332.46    <.0001
+                        Error                  38  4.708437E12  1.239062E11                    
+                        Corrected Total        39  4.590221E13                                 
+
+                              Root MSE         352003.19013    R-Square            0.8974
+                              Dependent Mean  1411985.17500    Adj R-Sq            0.8947
+                              Coeff Var            24.92967
+
+                                                  Parameter Estimates                                       
+
+           Variable                  DF  Estimate  Standard Error   t Value  Pr > |t|  Standardized Estimate
+           ------------------  --------  --------  --------------  --------  --------  ---------------------
+           Intercept                  1    200162           86688      2.31    0.0265                      0
+           Watch_time__hours_         1  11.88602         0.65188     18.23    <.0001                0.94732
+
+                                                                                 10:47 Wednesday, December 9, 2026    15
+
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: Views                                                
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                 Analysis of Variance                          
+
+                                                     Sum of        Mean
+                        Source                 DF      Squares       Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1  3.760736E13  3.760736E13    172.29    <.0001
+                        Error                  38  8.294855E12  2.182857E11                    
+                        Corrected Total        39  4.590221E13                                 
+
+                              Root MSE         467210.50468    R-Square            0.8193
+                              Dependent Mean  1411985.17500    Adj R-Sq            0.8145
+                              Coeff Var            33.08891
+
+                                                  Parameter Estimates                                    
+
+              Variable           DF   Estimate  Standard Error   t Value  Pr > |t|  Standardized Estimate
+              -----------  --------  ---------  --------------  --------  --------  ---------------------
+              Intercept           1     413639          106030      3.90    0.0004                      0
+              Subscribers         1  294.30845        22.42224     13.13    <.0001                0.90515
+
+                                                                                 10:47 Wednesday, December 9, 2026    16
+
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: Views                                                
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                 Analysis of Variance                          
+
+                                                     Sum of        Mean
+                        Source                 DF      Squares       Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1  4.432553E13  4.432553E13   1068.30    <.0001
+                        Error                  38   1.57668E12  41491578957                    
+                        Corrected Total        39  4.590221E13                                 
+
+                              Root MSE         203694.81819    R-Square            0.9657
+                              Dependent Mean  1411985.17500    Adj R-Sq            0.9647
+                              Coeff Var            14.42613
+
+                                                  Parameter Estimates                                    
+
+               Variable           DF  Estimate  Standard Error   t Value  Pr > |t|  Standardized Estimate
+               -----------  --------  --------  --------------  --------  --------  ---------------------
+               Intercept           1     82837           51875      1.60    0.1186                      0
+               Impressions         1   0.17392         0.00532     32.68    <.0001                0.98268
+

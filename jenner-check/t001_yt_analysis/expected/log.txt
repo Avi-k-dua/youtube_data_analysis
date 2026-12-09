@@ -1,0 +1,313 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          ***************************************************************;
+3          *************** CREATING a NEW LIBRARY FOR DATA ***************;
+4          ***************************************************************;
+5          libname A3 ".";
+NOTE: Library A3 assigned path=..
+6
+7          ***************************************************************;
+8          **** Sample of the Youtube.csv rows (first 40) inline in place of PROC IMPORT **;
+9          ***************************************************************;
+10         data A3.YOUTUBE;
+11         	infile datalines dsd truncover;
+12         	input Video_publish_time :ddmmyy10. Clicks_per_end_screen_element_sh Comments_added Shares Dislikes Likes
+13         	      Average_percentage_viewed____ Average_view_duration Views Watch_time__hours_
+14         	      Subscribers Impressions Impressions_click_through_rate__;
+15         	format Video_publish_time ddmmyy10.;
+16         datalines;
+57         ;
+58         run;
+NOTE: DATA A3.YOUTUBE
+
+NOTE: Processing inline DATALINES (40 lines)
+
+NOTE: The data set A3.YOUTUBE has 40 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+59
+60         *-------------------- Analysing Table Attributes --------------;
+61
+62         ods noproctitle;
+63         ods select attributes position;
+64
+65         title 'Data Structure for Youtube Videos Data';
+66         proc contents data=A3.YOUTUBE order=varnum;
+67         run;
+NOTE: PROC CONTENTS data=A3.YOUTUBE
+
+68
+69         *-----------------Analysing First 10 Rows----------------------;
+70
+71         proc print data=A3.YOUTUBE (obs=10) obs="S.No." label n;
+72         	title 'YouTube Data First 10 Observations';
+73         run;
+NOTE: PROC PRINT data=A3.YOUTUBE
+
+
+NOTE: There were 10 observations read from the data set A3.YOUTUBE.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+74
+75         *-----------------Analyze variables-----------------;
+76         ods noproctitle;
+77
+78         /*** Analyze numeric variables ***/
+79         title "Descriptive Statistics for Numeric Variables";
+80
+81         proc means data=A3.YOUTUBE n nmiss min mean median max std skew kurt;
+82         	var Clicks_per_end_screen_element_sh Comments_added Shares Dislikes Likes
+83         		Average_percentage_viewed____ Average_view_duration Views Watch_time__hours_
+84         		Subscribers Impressions Impressions_click_through_rate__;
+85         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+86
+87         title;
+88
+89         /*** Analyze date variables ***/
+90         title "Minimum and Maximum Dates";
+91
+92         proc sql;
+93         	select "Video_publish_time" label="Date variable", min(Video_publish_time)
+94         		format=DDMMYY10. label="Minimum date" , max(Video_publish_time)
+95         		format=DDMMYY10. label="Maximum date" from A3.YOUTUBE;
+96         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+97
+98         title "Date Frequencies";
+99
+100        proc freq data=A3.YOUTUBE noprint;
+101        	tables Video_publish_time / out=_tmpfreq1;
+102        run;
+NOTE: PROC FREQ
+NOTE: The data set WORK._TMPFREQ1 has 40 observations and 3 variables.
+NOTE: PROC FREQ statement used.
+103
+104        proc sgplot data=_tmpfreq1;
+105        	yaxis min=0;
+106        	series x=Video_publish_time y=count;
+107        run;
+NOTE: PROC SGPLOT data=WORK._TMPFREQ1
+
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+108
+109        proc delete data=_tmpfreq1;
+110        run;
+NOTE: PROC DELETE datasets=_tmpfreq1
+
+NOTE: Deleting WORK._TMPFREQ1 (memtype=DATA).
+111        title;
+112        ***************************************************************;
+113        **************** BINNING NUMERICAL VARIABLES ******************;
+114        ***************************************************************;
+115
+116        proc format;
+117        value bin_format
+118        0 = 'Low'
+119        1 = 'Med'
+120        2 = 'High';
+121        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: Format BIN_FORMAT has been output.
+122
+123        PROC RANK data = A3.YOUTUBE
+124                  groups=3
+125                  out = A3.YOUTUBE_BINNED;
+126                  var  Average_percentage_viewed____ Average_view_duration
+127                       Clicks_per_end_screen_element_sh Comments_added Dislikes
+128                       Impressions Impressions_click_through_rate__ Likes Shares
+129                       Subscribers Views Watch_time__hours_;
+130                  ranks Average_percentage_viewed____ Average_view_duration
+131                       Clicks_per_end_screen_element_sh Comments_added Dislikes
+132                       Impressions Impressions_click_through_rate__ Likes Shares
+133                       Subscribers Views Watch_time__hours_;
+134                 format Clicks_per_end_screen_element_sh bin_format. Comments_added bin_format.
+135        		       Shares bin_format. Dislikes bin_format. Likes bin_format.
+136        		       Average_percentage_viewed____ bin_format. Average_view_duration bin_format.
+137        		       Views bin_format. Watch_time__hours_ bin_format. Subscribers bin_format.
+138        		       Impressions bin_format. Impressions_click_through_rate__ bin_format.;
+139        		 label Average_percentage_viewed____='Average Percentage Viewed'
+140        		       Average_view_duration='Average View Duration'
+141                       Clicks_per_end_screen_element_sh = 'Clicks/End Screen Element Shown'
+142                       Comments_added = 'Comments Added'
+143                       Dislikes = 'Dislikes'
+144                       Impressions = 'Impressions'
+145                       Impressions_click_through_rate__ = 'Impressions CTR'
+146                       Likes='Likes'
+147                       Shares='Shares'
+148                       Subscribers= 'Subscribers'
+149                       Views='Views'
+150                       Watch_time__hours_='Watch Time Hours';
+151        run;
+NOTE: PROC RANK data=A3.YOUTUBE out=A3.YOUTUBE_BINNED groups=3
+
+
+NOTE: There were 40 observations read from the data set A3.YOUTUBE.
+NOTE: The data set A3.YOUTUBE_BINNED has 40 observations and 13 variables.
+NOTE: PROC RANK elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+152
+153        proc print data=A3.YOUTUBE_BINNED (obs=10) obs="S.No." label n;
+154        	title 'Binned Youtube Data First 10 Observations';
+155        run;
+NOTE: PROC PRINT data=A3.YOUTUBE_BINNED
+
+
+NOTE: There were 10 observations read from the data set A3.YOUTUBE_BINNED.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+156
+157        proc freq data = A3.YOUTUBE_BINNED;
+158        title "Frequency of Binned Variables";
+159        tables Average_percentage_viewed____ Average_view_duration
+160               Clicks_per_end_screen_element_sh Comments_added Dislikes
+161               Impressions Impressions_click_through_rate__ Likes Shares
+162               Subscribers Views Watch_time__hours_;
+163        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+164        title;
+165
+166
+167        ***************************************************************;
+168        **************** Analysing Relationships **********************;
+169        ***************************************************************;
+170
+171        ************Chi Sqaure Tests*************************;
+172
+173        *****************Views*******************************;
+174
+175        ods noproctitle;
+176        title "Views realtionship with Other Variables";
+177        proc freq data=A3.YOUTUBE_BINNED;
+178        tables  (Views) *(Average_view_duration Comments_added Dislikes Impressions Likes Shares Subscribers Watch_time__hours_) /
+179        		chisq measures relrisk nopercent norow nocol expected deviation nopercent nocum plots=none;
+180        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+181        title;
+182
+183        *****************Average_Percentage_Viewed*******************************;
+184
+185        ods noproctitle;
+186        title "Average Percentage Viewed realtionship with Other Variables";
+187        proc freq data=A3.YOUTUBE_BINNED;
+188        tables  ( Average_percentage_viewed____) *( Clicks_per_end_screen_element_sh Impressions_click_through_rate__) /
+189        		chisq measures relrisk nopercent norow nocol expected deviation nopercent nocum plots=none;
+190        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+191        title;
+192
+193        *****************Clicks_Per_End_Screen_Element*******************************;
+194
+195        ods noproctitle;
+196        title "Clicks per End Screen Element Shown realtionship with Other Variables";
+197        proc freq data=A3.YOUTUBE_BINNED;
+198        tables  ( Clicks_per_end_screen_element_sh) *(  Impressions_click_through_rate__) /
+199        		chisq measures relrisk nopercent norow nocol expected deviation nopercent nocum plots=none;
+200        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+201        title;
+202
+203        *****************************************************************************;
+204        **************** Comparing With Numerical Relationship **********************;
+205        *****************************************************************************;
+206
+207        ods noproctitle;
+208        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+209        title "Numerical Variable Correlations ";
+210
+211        proc corr data=A3.YOUTUBE pearson spearman kendall plots=matrix(histogram
+212        		nvar=10 nwith=10);
+213        	var Views;
+214        	with Comments_added Shares Dislikes Likes Average_view_duration
+215        		Watch_time__hours_ Subscribers Impressions ;
+216        run;
+NOTE: PROC CORR data=A3.YOUTUBE
+
+217
+218        ods noproctitle;
+219        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+220
+221        proc corr data=A3.YOUTUBE pearson spearman kendall plots=matrix(histogram
+222        		nvar=10);
+223        	var Clicks_per_end_screen_element_sh Average_percentage_viewed____
+224        		Impressions_click_through_rate__;
+225        run;
+NOTE: PROC CORR data=A3.YOUTUBE
+
+226
+227        title;
+228
+229        ***************************************************************;
+230        **************** Variable Selection ***************************;
+231        ***************************************************************;
+232
+233        ods noproctitle;
+234        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+235
+236        proc reg data=A3.YOUTUBE alpha=0.05 ;
+237        	model Views=Shares / stb;
+238        	run;
+239        quit;
+NOTE: PROC REG data=A3.YOUTUBE
+
+240
+241        ods noproctitle;
+242        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+243
+244        proc reg data=A3.YOUTUBE alpha=0.05;
+245        	model Views=Likes / stb;
+246        	run;
+247        quit;
+NOTE: PROC REG data=A3.YOUTUBE
+
+248
+249        ods noproctitle;
+250        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+251
+252        proc reg data=A3.YOUTUBE alpha=0.05;
+253        	model Views=Watch_time__hours_ / stb;
+254        	run;
+255        quit;
+NOTE: PROC REG data=A3.YOUTUBE
+
+256
+257        ods noproctitle;
+258        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+259
+260        proc reg data=A3.YOUTUBE alpha=0.05;
+261        	model Views=Subscribers / stb;
+262        	run;
+263        quit;
+NOTE: PROC REG data=A3.YOUTUBE
+
+264
+265        ods noproctitle;
+266        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+267
+268        proc reg data=A3.YOUTUBE alpha=0.05;
+269        	model Views=Impressions / stb;
+270        	run;
+271        quit;
+NOTE: PROC REG data=A3.YOUTUBE
+
+272
+273
