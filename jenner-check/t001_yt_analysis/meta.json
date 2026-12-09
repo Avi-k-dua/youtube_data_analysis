@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_yt_analysis",
+  "source_file": "code/YT_analysis.sas",
+  "source_blob_sha": "2e210b76481e179ee91462ff049f74ef652d9d4b",
+  "source_commit": "4cc8d085cd751cc8003c85fc7d13c07e5cd60eb8",
+  "notes": "Full analysis script; PROC IMPORT replaced by an inline 40-row sample of data/Youtube.csv, libname pointed at '.', final PROC EXPORT omitted; all analysis steps unchanged."
+}
